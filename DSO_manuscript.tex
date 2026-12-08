@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\DSO}{DSO}
+\newcommand{\ex}{\mathcal E}
+\title{The two smallest diminished Sombor indices of nearly complete graphs}
+\author{Anonymous manuscript for review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a simple graph of order $n$ and size $m$, and let $k=\binom n2-m$ be the number of edges of its complement. We determine the two smallest distinct values of the diminished Sombor index among connected graphs with these parameters when $2\le k\le\lfloor n/2\rfloor$. The minimum is attained uniquely, up to isomorphism, when the complement is a matching together with isolated vertices. The second minimum is attained uniquely when the complement consists of a three-vertex path, $k-2$ independent edges and isolated vertices. For odd $n\ge5$, we also determine the minimum when $k=(n+1)/2$. These results settle a dense subrange of the fixed-order, fixed-size minimization problem posed by Akbari et al. (2026). The proofs use the degrees in the complement and the contribution of universal vertices.
+\end{abstract}
+\noindent\textbf{Keywords:} diminished Sombor index; extremal graph; graph complement; matching; second minimum.\\
+\textbf{MSC 2020:} 05C09, 05C35, 05C92.
+
+\section{Introduction}
+For a finite simple graph $G$, write $d_G(v)$ for the degree of $v$ and define
+\[
+ \DSO(G)=\sum_{uv\in E(G)}\frac{\sqrt{d_G(u)^2+d_G(v)^2}}{d_G(u)+d_G(v)}.
+\]
+The diminished Sombor index belongs to the family of degree-based graph invariants studied in mathematical chemistry. Its basic properties, extremal values and possible chemical applications were investigated by Movahedi et al. \cite{movahedi}. Related bounds are given in \cite{filomat,taheri}. Extremal problems for molecular graphs and tricyclic graphs were considered in \cite{alotaibi,das}.
+
+Akbari et al. \cite[Section 3]{akbari} asked for the minimum $\DSO$ of a connected graph of prescribed order $n$ and size $m$ in the range
+\begin{equation}\label{open}
+ \max\{n+3,\lceil 3n/2\rceil\}\le m\le \binom n2-2.
+\end{equation}
+The present note treats graphs with few missing edges. In this setting, universal vertices provide a direct lower bound on the excess over $m/\sqrt2$. In addition to the minimum, the argument identifies the next distinct value. Throughout, graphs are simple and undirected; extremal graphs are identified up to isomorphism. The notation $tK_2$ means the disjoint union of $t$ edges, and $sK_1$ denotes $s$ isolated vertices. A bar denotes graph complementation.
+
+\section{A bound in terms of the complement}
+Fix $n\ge4$ and put $N=n-1$. Define the nonnegative function
+\[
+ g(x)=\frac{\sqrt{1+x^2}-1}{\sqrt2},\qquad x\ge0.
+\]
+For positive integers $a,b$, the contribution of an edge of end-degrees $a,b$, in excess of $1/\sqrt2$, is
+\begin{equation}\label{edge}
+ \frac{\sqrt{a^2+b^2}}{a+b}-\frac1{\sqrt2}=g\left(\frac{|a-b|}{a+b}\right).
+\end{equation}
+Write $\ex(G)=\DSO(G)-m/\sqrt2$. For $0\le t\le N-1$, define
+\[
+ h(t)=g\left(\frac{t}{2N-t}\right),\quad
+ A=h(1),\quad C=h(2),\quad B=g\left(\frac1{2N-3}\right),\quad D=C-2A.
+\]
+Thus $A,B,C$ are the excesses for edges with degree pairs $(n-1,n-2)$, $(n-2,n-3)$ and $(n-1,n-3)$, respectively. All three are positive.
+
+\begin{lemma}\label{convex}
+The function $h$ is strictly convex on $[0,N-1]$. In particular, $D>0$ and, for every integer $1\le t\le N-1$,
+\begin{equation}\label{line}
+ h(t)\ge tA+(t-1)D.
+\end{equation}
+Equality in \eqref{line} holds precisely for $t=1$ or $t=2$.
+\end{lemma}
+\begin{proof}
+Since $g'(x)=x/(\sqrt2\sqrt{1+x^2})$ and $g''(x)=1/(\sqrt2(1+x^2)^{3/2})$, $g$ is increasing and strictly convex on the nonnegative real axis. The function $t/(2N-t)$ is increasing and strictly convex on the indicated interval. Their composition is strictly convex. As $h(0)=0$, strict convexity gives $h(2)>2h(1)$. The increments $h(j)-h(j-1)$ are strictly increasing in $j$. For $t\ge2$, summing the increments from $j=2$ to $t$ gives $h(t)\ge A+(t-1)(C-A)$, with strict inequality for $t>2$. This is \eqref{line}.
+\end{proof}
+
+\begin{lemma}\label{universal}
+Let $G$ be connected of order $n\ge4$ with $k$ missing edges. Let $s$ be the number of nonisolated vertices of $\overline G$, and put $r=2k-s$. Then
+\begin{equation}\label{master}
+ \ex(G)\ge (n-s)(2kA+rD).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $t_v=d_{\overline G}(v)=N-d_G(v)$. Connectivity gives $0\le t_v\le N-1$. There are $n-s$ universal vertices in $G$. Each is adjacent in $G$ to every vertex $v$ with $t_v>0$, and such an edge contributes $h(t_v)$ to $\ex(G)$. All remaining contributions are nonnegative by \eqref{edge}. The handshaking identity in $\overline G$ gives $\sum_{t_v>0}t_v=2k$ and $\sum_{t_v>0}(t_v-1)=2k-s$. Apply Lemma~\ref{convex} to obtain \eqref{master}.
+\end{proof}
+
+\begin{lemma}\label{ratio}
+For $n\ge4$, one has
+\begin{equation}\label{ratioeq}
+ (n-3)(B-A)<4A.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Rationalizing $g(x)$ gives $g(x)=x^2/[\sqrt2(\sqrt{1+x^2}+1)]$. Consequently, for $y>x>0$, $g(y)/g(x)<(y/x)^2$. Taking $x=1/(2n-3)$ and $y=1/(2n-5)$ yields
+\[
+ \frac BA-1<\frac{8(n-2)}{(2n-5)^2}.
+\]
+The right-hand side, multiplied by $n-3$, is less than $4$, since $(2n-5)^2-2(n-2)(n-3)=2n^2-10n+13>0$. This proves the claim.
+\end{proof}
+
+\section{The minimum and the second minimum}
+\begin{theorem}\label{main}
+Let $n\ge4$, $2\le k\le\lfloor n/2\rfloor$, $m=\binom n2-k$, and $q=n-2k$. Among connected graphs of order $n$ and size $m$, the smallest value of $\DSO$ is
+\begin{equation}\label{min}
+ \frac{m}{\sqrt2}+2kqA,
+\end{equation}
+attained only by $\overline{kK_2\cup qK_1}$. The second smallest distinct value is
+\begin{equation}\label{second}
+ \frac{m}{\sqrt2}+(q+1)((2k-2)A+C)+(2k-4)B,
+\end{equation}
+attained only by $\overline{P_3\cup(k-2)K_2\cup(q+1)K_1}$.
+\end{theorem}
+\begin{proof}
+Let $H=\overline G$ and retain the notation of Lemma~\ref{universal}. Since $H$ has $k$ edges, $r=2k-s\ge0$ and $n-s=q+r$.
+
+If $r=0$, every nonisolated vertex of $H$ has degree one, so $H=kK_2\cup qK_1$. Its complement is connected: when $q>0$ there is a universal vertex, and when $q=0$ the complement of the matching is connected because $n\ge4$. There are exactly $2kq$ edges of $G$ with different end-degrees, each having excess $A$. This gives \eqref{min}. For $r\ge1$, Lemma~\ref{universal} gives
+\[
+ \ex(G)\ge(q+r)(2kA+rD)>2kqA,
+\]
+proving the minimum and its uniqueness.
+
+For the second minimum, first suppose $r=1$. Exactly one vertex of $H$ has degree two, and the other $2k-2$ nonisolated vertices have degree one. Thus $H=P_3\cup(k-2)K_2\cup(q+1)K_1$. In $G$, there are $(q+1)(2k-2)$ edges of excess $A$, $q+1$ edges of excess $C$, and $2k-4$ edges of excess $B$. Indeed, the vertex of complement-degree two is adjacent in $G$ to every complement-degree-one vertex except its two neighbors in $H$. All other edges have equal end-degrees. The complement is connected because $q+1\ge1$. Its excess is
+\[
+ E_1=(q+1)(2kA+D)+(2k-4)B.
+\]
+If $r\ge2$, the lower bound \eqref{master}, using $q\ge0$ and $D>0$, becomes
+\[
+ \ex(G)\ge(q+2)(2kA+2D).
+\]
+The difference between this bound and $E_1$ is
+\[
+ 2kA+(q+3)D-(2k-4)B
+ =4A-(2k-4)(B-A)+(q+3)D>0.
+\]
+Here $2k-4\le n-4$, and Lemma~\ref{ratio} gives the strict inequality. Thus no graph with $r\ge2$ attains or improves upon $E_1$. The result follows.
+\end{proof}
+
+In particular, substituting the definition of $A$ into \eqref{min} gives the explicit formula
+\[
+ \DSO_{\min}(m,n)=\frac{m}{\sqrt2}+2k(n-2k)
+ \left(\frac{\sqrt{(n-1)^2+(n-2)^2}}{2n-3}-\frac1{\sqrt2}\right).
+\]
+The formula remains valid for $k=0,1$ by direct inspection. For $n\ge6$, the entire range $2\le k\le\lfloor n/2\rfloor$ satisfies \eqref{open}; for $n=5$ the same holds at $k=2$. The case $n=4$ lies outside \eqref{open} but is included in Theorem~\ref{main}.
+
+\section{The next density level for odd order}
+\begin{theorem}\label{odd}
+Let $n\ge5$ be odd, $k=(n+1)/2$ and $m=\binom n2-k$. The minimum diminished Sombor index among connected graphs of order $n$ and size $m$ is
+\begin{equation}\label{oddmin}
+ \frac{m}{\sqrt2}+(n-3)B,
+\end{equation}
+attained only by $\overline{P_3\cup((n-3)/2)K_2}$.
+\end{theorem}
+\begin{proof}
+Here $2k=n+1$. If $H=\overline G$ has no isolated vertex, then $s=n$ and $r=1$. As in the proof of Theorem~\ref{main}, $H$ consists of one $P_3$ and $(n-3)/2$ independent edges. In $G$ the sole vertex of degree $n-3$ is adjacent to $n-3$ vertices of degree $n-2$, giving the excess $(n-3)B$. This graph is connected: its minimum degree $n-3$ is greater than or equal to $(n-1)/2$, which precludes two components for odd $n$.
+
+If $H$ has an isolated vertex, then $r\ge2$ and $n-s=r-1$. Lemma~\ref{universal} yields
+\[
+ \ex(G)\ge(r-1)((n+1)A+rD)\ge(n+1)A+2D.
+\]
+By Lemma~\ref{ratio}, $(n-3)B<(n+1)A$. Hence this bound strictly exceeds the candidate excess, proving the theorem.
+\end{proof}
+
+For odd $n\ge7$ this additional density level satisfies \eqref{open}. The complement description also shows that the minimizing graph is unique, even when the graph has no universal vertex.
+
+\section{Scope of the results}
+Theorems~\ref{main} and \ref{odd} determine the minimum for $\binom n2-\lfloor n/2\rfloor\le m\le\binom n2-2$, with one additional size for odd order. The second minimum in Theorem~\ref{main} gives a strict gap above the extremal graph. The argument does not settle the remaining nonregular cases of \eqref{open}. In particular, when the complement has many edges, the number of universal vertices can vanish for a wider range of degree sequences, and \eqref{master} alone is then insufficient. The graphs considered here need not be molecular graphs of maximum degree four; the results concern the mathematical invariant and do not imply new chemical property predictions.
+
+\paragraph{Verification and disclosure.} An accompanying Python script numerically checks all 476,061 labelled graphs in the stated parameter ranges for $4\le n\le9$. The enumeration is supplementary and is not used in the proofs. No chemical experiments or empirical datasets were used. ChatGPT (GPT-6.2, 9 December 2026) assisted with problem selection, mathematical reasoning, manuscript preparation and the verification script. Independent human verification and revision are required before submission.
+
+\begin{thebibliography}{9}
+\bibitem{akbari} S. Akbari, A. Ali, B. Furtula, F. Movahedi, M. Rahmani Moghadam, Revisiting the diminished Sombor index, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{96} (2026) 611--624. \href{https://doi.org/10.46793/match.96-2.02926}{doi:10.46793/match.96-2.02926}.
+\bibitem{movahedi} F. Movahedi, I. Gutman, I. Red\v{z}epovi\'{c}, B. Furtula, Diminished Sombor index, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{95} (2026) 141--162. \href{https://doi.org/10.46793/match95-1.14125}{doi:10.46793/match95-1.14125}.
+\bibitem{filomat} F. Movahedi, Diminished Sombor index and its relationship with topological indices, \emph{Filomat} \textbf{39} (2025) 10519--10532. \href{https://doi.org/10.2298/FIL2529519M}{doi:10.2298/FIL2529519M}.
+\bibitem{alotaibi} A. M. Alotaibi, A. M. Alanazi, T. S. Hassan, A. Ali, On the diminished Sombor index of fixed-order molecular graphs with cyclomatic number at least 3, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{95} (2026) 813--828. \href{https://doi.org/10.46793/match.95-3.20425}{doi:10.46793/match.95-3.20425}.
+\bibitem{das} K. C. Das, R. Harshini, S. Elumalai, Resolving the conjecture of tricyclic graphs minimizing the diminished Sombor index, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{95} (2026) 891--900. \href{https://doi.org/10.46793/match.95-3.16125}{doi:10.46793/match.95-3.16125}.
+\bibitem{taheri} M. Taheri-Dehkordi, A. H. Nokhodkar, G. H. Fath-Tabar, Sharp bounds on diminished Sombor index, preprint (2026), \href{https://arxiv.org/abs/2607.20562}{arXiv:2607.20562}.
+\end{thebibliography}
+\end{document}
